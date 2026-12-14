@@ -1,0 +1,32 @@
+name: Bug report
+description: A plugin doesn't install, load or behave as documented
+labels: [bug]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin and version
+      placeholder: daydream 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Codex, Other]
+    validations:
+      required: true
+  - type: input
+    id: agent-version
+    attributes:
+      label: Agent version
+      placeholder: Output of `claude --version` or `codex --version`
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Steps, what you expected, and what happened instead. Leave out tokens, keys and private code.
+    validations:
+      required: true

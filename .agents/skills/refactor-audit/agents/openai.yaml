@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactor Audit"
+  short_description: "Find and remove architectural bloat before merging"
+  default_prompt: "Use $refactor-audit to sweep this PR for overengineering and implement the strongest behavior-preserving simplifications."

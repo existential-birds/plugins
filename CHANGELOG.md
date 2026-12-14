@@ -1,0 +1,21 @@
+# Changelog
+
+Notable changes to the plugins in this marketplace are recorded here for users and contributors.
+
+Entries follow [Keep a Changelog 1.0.0](https://keepachangelog.com/en/1.0.0/).
+Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and are tagged `<plugin>--vX.Y.Z`.
+
+## [Unreleased]
+
+### Added
+
+- Repository workflow shared with the other Existential Birds repositories: `AGENTS.md`, `CONTRIBUTING.md`, a PR template, issue templates, a pre-push hook running `make verify`, and the `pr`, `pr-feedback`, `receive-feedback`, `prepare-implement`, `refactor-audit`, `website-copy-tone` and `release` agent skills.
+
+## [daydream 0.1.0] - 2026-12-14
+
+### Added
+
+- The `daydream` plugin for Claude Code and Codex. It bundles the Daydream Cloud MCP server (`https://daydream.tools/mcp`, OAuth sign-in), a `review` skill that requests a review of the pull request's pushed head, waits for the result, verifies each finding and fixes the confirmed ones, and a `setup` skill for sign-in, the GitHub App and credits ([daydream-cloud#193](https://github.com/existential-birds/daydream-cloud/issues/193)).
+
+[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.1.0...main
+[daydream 0.1.0]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.0
