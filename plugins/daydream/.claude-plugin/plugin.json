@@ -1,0 +1,29 @@
+{
+  "name": "daydream",
+  "displayName": "Daydream",
+  "version": "0.1.0",
+  "description": "Request a Daydream Cloud review of your pull request, wait for the result, verify each finding against the code, and fix what's real.",
+  "author": {
+    "name": "Existential Birds",
+    "url": "https://daydream.tools"
+  },
+  "homepage": "https://daydream.tools/docs/mcp",
+  "repository": "https://github.com/existential-birds/plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "code-review",
+    "pull-requests",
+    "github",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "daydream.tools"
+    ]
+  },
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://daydream.tools/docs/mcp",
+  "supportUrl": "https://github.com/existential-birds/plugins/issues",
+  "privacyPolicyUrl": "https://daydream.tools/privacy",
+  "termsOfServiceUrl": "https://daydream.tools/terms"
+}

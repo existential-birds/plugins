@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "existential-birds",
+  "description": "Plugins from Existential Birds, the makers of Daydream code review.",
+  "owner": { "name": "Existential Birds", "url": "https://daydream.tools" },
+  "plugins": [
+    {
+      "name": "daydream",
+      "source": "./plugins/daydream",
+      "category": "code-review",
+      "tags": ["code-review", "pull-requests", "github", "mcp"]
+    }
+  ]
+}
