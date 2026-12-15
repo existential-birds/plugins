@@ -52,7 +52,9 @@ Before your first review, check that you have all three prerequisites.
 
 1. A Daydream Cloud account. Sign in once at [daydream.tools](https://daydream.tools/auth/sign-in) with GitHub.
 2. The Daydream GitHub App on the account that owns the repository, connected in [Settings](https://daydream.tools/settings). In an organization, an owner has to install or approve it.
-3. Prepaid credits on the repository owner's account. Each review uses credits.
+3. Credits on the repository owner's account. A new account starts with free credits; each review uses $1.00.
+
+In CI or any session without a browser, sign in with an API key that has the **Reviews** scope instead of OAuth: create it in Daydream's Inference console and pass it as the `Authorization: Bearer` header of the `https://daydream.tools/mcp` server.
 
 The `setup` skill checks access and repository settings. You can check your balance in [Billing & credits](https://daydream.tools/inference?tab=billing).
 
