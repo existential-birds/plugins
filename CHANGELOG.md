@@ -7,6 +7,8 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [daydream 0.2.0] - 2026-12-15
+
 ### Added
 
 - Daydream `status` reads a review, waits, resumes by ID or lists history. Stopping a wait leaves the Cloud job running ([#5](https://github.com/existential-birds/plugins/issues/5)).
@@ -34,6 +36,7 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 - The `daydream` plugin for Claude Code and Codex. It bundles the Daydream Cloud MCP server (`https://daydream.tools/mcp`, OAuth sign-in), a `review` skill that requests a review of the pull request's pushed head, waits for the result, verifies each finding and fixes the confirmed ones, and a `setup` skill for sign-in, the GitHub App and credits ([daydream-cloud#193](https://github.com/existential-birds/daydream-cloud/issues/193)).
 
-[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.1.1...main
+[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.2.0...main
+[daydream 0.2.0]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.2.0
 [daydream 0.1.1]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.1
 [daydream 0.1.0]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.0

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "daydream",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Check a pull request, request or resume a Daydream Cloud review, and verify and fix selected findings.",
   "author": { "name": "Existential Birds", "url": "https://daydream.tools" },
   "homepage": "https://daydream.tools/docs/mcp",
