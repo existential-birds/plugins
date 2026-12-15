@@ -37,7 +37,7 @@ A plain `/daydream:review 123` reuses matching work. Ask for fixes explicitly. A
 
 Hermes asks for approval per tool by default. Choose **Session** for `get_review` so Hermes can check progress every 30 seconds. Choose **Once** for `request_review` to decide each time a review could spend credits. Declining stops the workflow.
 
-Use `/daydream:review 123 --loop` to push fixes and check each changed revision, up to three rounds. Each new review can spend credits. Only a completed, matching review with `clean: true` is clean. A partial review, a skipped check or no response leaves the change unverified.
+Use `/daydream:review 123 --loop` to commit and push fixes for verified findings and check each changed revision, up to three rounds. Each new review can spend credits. Only a completed, matching review with `clean: true` is clean. A partial review, a skipped check or no response leaves the change unverified.
 
 ## What the plugin can access
 
