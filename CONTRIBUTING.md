@@ -32,7 +32,7 @@ Keep changes focused. Read and follow [.github/pull_request_template.md](.github
 - every skill's frontmatter names its folder and has a description;
 - `claude plugin validate --strict` passes for the marketplace and, with the plugin directory's submission checks, for each plugin;
 - Codex installs each plugin from the checkout and loads its MCP servers.
-- Hermes validates each portable plugin without warnings. Daydream has both skills, the same hosted server across clients and per-tool approval in Hermes.
+- Hermes validates each portable plugin without warnings. Daydream has all four skills, the same hosted server across clients and per-tool approval in Hermes.
 
 A change to the behavior of a `daydream` plugin skill also needs a run in a real agent against daydream.tools. Record what you ran and what you saw in the PR, separately from `make verify`.
 
@@ -43,7 +43,7 @@ hermes plugins install "file://$PWD#plugins/daydream" --ref "$(git rev-parse HEA
 hermes mcp login daydream
 ```
 
-Start a new session. Run `/daydream:setup owner/repo` and `/daydream:review` on a PR with an existing review. Confirm the commit matches and no second review starts. On an unreviewed PR, decline `request_review` and check that the agent stops. Only approve a new review if you intend to spend credits.
+Start a new session. Run `/daydream:setup owner/repo`, `/daydream:status --history`, `/daydream:status --wait`, `/daydream:findings` and `/daydream:review --request-only` on a PR with an existing review. Confirm both commits and the ID match and no second review starts. On an unreviewed PR, decline `request_review` and check that the agent stops. Only approve a new review if you intend to spend credits.
 
 ## Hermes Marketplace
 
@@ -59,4 +59,4 @@ An owner or major contributor submits only `plugin-catalog/daydream.yaml` to `No
 
 ## Changelog
 
-Record notable changes in [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, naming the plugin. The [release](.agents/skills/release/SKILL.md) skill moves them under a version.
+Record notable changes in [CHANGELOG.md](CHANGELOG.md) under `Unreleased`, naming the plugin. The [release](.agents/skills/release/SKILL.md) skill moves them under a version. On main, [Publish plugin releases](.github/workflows/releases.yml) publishes the tag and GitHub Release from the dated changelog section. Run the workflow manually on main to reconcile missing releases. It never moves a tag.

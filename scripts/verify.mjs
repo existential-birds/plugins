@@ -30,6 +30,8 @@ const run = (command, args, env = process.env) => {
   }
 };
 
+run('node', ['--test', 'scripts/release.test.mjs']);
+
 // 1. Both marketplaces list the same plugins, and all three manifests agree.
 const claudeMarket = readJson('.claude-plugin/marketplace.json');
 const codexMarket = readJson('.agents/plugins/marketplace.json');
@@ -64,7 +66,7 @@ for (const plugin of plugins) {
     if (portable?.extensions?.['com.nousresearch.hermes']?.servers?.daydream?.trust !== 'untrusted') {
       fail(`${dir}: Hermes must ask for approval before spending review credits.`);
     }
-    for (const skill of ['setup', 'review']) {
+    for (const skill of ['setup', 'review', 'status', 'findings']) {
       if (!skills.includes(skill)) fail(`${dir}: missing ${skill} skill.`);
     }
   }

@@ -9,12 +9,17 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Added
 
+- Daydream `status` reads a review, waits, resumes by ID or lists history. Stopping a wait leaves the Cloud job running ([#5](https://github.com/existential-birds/plugins/issues/5)).
+- Daydream `findings` reads results by page or ID. Use `--fix` to verify and fix only selected findings ([#8](https://github.com/existential-birds/plugins/issues/8)).
+- Daydream `review` supports `--request-only`, `--report-only` and explicit, eligible `--rerun` requests ([#7](https://github.com/existential-birds/plugins/issues/7), [#9](https://github.com/existential-birds/plugins/issues/9)).
+- Each new plugin version on main gets a matching GitHub tag and Release.
 - Daydream for Hermes. Install from GitHub, sign in with OAuth, then use `/daydream:setup` and `/daydream:review`. Hermes asks for approval before a new review can spend credits.
 - Repository workflow shared with the other Existential Birds repositories: `AGENTS.md`, `CONTRIBUTING.md`, a PR template, issue templates, a pre-push hook running `make verify`, and the `pr`, `pr-feedback`, `receive-feedback`, `prepare-implement`, `refactor-audit` and `website-copy-tone` agent skills.
 - A `release` agent skill that bumps the plugin manifests, dates the changelog and tags `<plugin>--vX.Y.Z`.
 
 ### Fixed
 
+- Daydream checks both head and base and follows the same review ID across retries, polling and findings ([#6](https://github.com/existential-birds/plugins/issues/6)).
 - Daydream review stops when a tool call is denied or the existing review can't be read. Only a successful lookup with no review can lead to a new paid request.
 
 ## [daydream 0.1.1] - 2026-12-15
