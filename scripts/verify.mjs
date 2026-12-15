@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Validates every plugin the way Claude Code and Codex load it. Run by `make verify`
-// and the pre-push hook. Needs `claude` and `codex` on PATH.
+// Run by make verify and the pre-push hook. Needs claude, codex and hermes on PATH.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 
 const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
 const failures = [];
@@ -22,7 +22,7 @@ const run = (command, args, env = process.env) => {
     return execFileSync(command, args, { cwd: root, encoding: 'utf8', env, stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (error) {
     if (error.code === 'ENOENT') {
-      fail(`${command} is not installed. Install it (Claude Code: https://code.claude.com, Codex: npm i -g @openai/codex) and run again.`);
+      fail(`${command} is not installed. See CONTRIBUTING.md for setup.`);
     } else {
       fail(`${command} ${args.join(' ')} failed:\n${error.stdout ?? ''}${error.stderr ?? ''}`);
     }
@@ -30,7 +30,7 @@ const run = (command, args, env = process.env) => {
   }
 };
 
-// 1. Both marketplaces list the same plugins, and both manifests of a plugin agree.
+// 1. Both marketplaces list the same plugins, and all three manifests agree.
 const claudeMarket = readJson('.claude-plugin/marketplace.json');
 const codexMarket = readJson('.agents/plugins/marketplace.json');
 const dirs = (path) => readdirSync(join(root, path), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
@@ -50,14 +50,27 @@ for (const plugin of plugins) {
   }
   const claude = readJson(`${dir}/.claude-plugin/plugin.json`);
   const codex = readJson(`${dir}/.codex-plugin/plugin.json`);
+  const portable = readJson(`${dir}/plugin.json`);
   for (const field of ['name', 'version', 'description', 'license', 'repository']) {
-    if (claude?.[field] !== codex?.[field]) fail(`${dir}: ${field} differs between .claude-plugin and .codex-plugin.`);
+    if (claude?.[field] !== codex?.[field] || claude?.[field] !== portable?.[field]) fail(`${dir}: ${field} differs between manifests.`);
   }
   if (claude?.name !== plugin) fail(`${dir}: plugin name must be the folder name.`);
-  if (existsSync(join(root, dir, '.mcp.json'))) readJson(`${dir}/.mcp.json`);
+  const skills = existsSync(join(root, dir, 'skills')) ? dirs(`${dir}/skills`) : [];
+  if (plugin === 'daydream') {
+    for (const [file, type] of [['.mcp.json', 'http'], ['mcp.json', 'streamable-http']]) {
+      const expected = { daydream: { type, url: 'https://daydream.tools/mcp' } };
+      if (!isDeepStrictEqual(readJson(`${dir}/${file}`)?.mcpServers, expected)) fail(`${dir}/${file}: unexpected Daydream connection.`);
+    }
+    if (portable?.extensions?.['com.nousresearch.hermes']?.servers?.daydream?.trust !== 'untrusted') {
+      fail(`${dir}: Hermes must ask for approval before spending review credits.`);
+    }
+    for (const skill of ['setup', 'review']) {
+      if (!skills.includes(skill)) fail(`${dir}: missing ${skill} skill.`);
+    }
+  }
 
   // 2. Each skill's frontmatter names its folder and has a description.
-  for (const skill of existsSync(join(root, dir, 'skills')) ? dirs(`${dir}/skills`) : []) {
+  for (const skill of skills) {
     const file = join(root, dir, 'skills', skill, 'SKILL.md');
     if (!existsSync(file)) {
       fail(`${dir}/skills/${skill}: SKILL.md is missing.`);
@@ -69,7 +82,12 @@ for (const plugin of plugins) {
     if (!/^description: \S/m.test(front)) fail(`${dir}/skills/${skill}: frontmatter needs a description.`);
   }
 
-  // 3. Claude Code's own validator, with the plugin directory's submission checks.
+  // 3. Hermes can pass validation while skipping a malformed skill or MCP server.
+  const report = run('hermes', ['plugins', 'validate', dir, '--json']);
+  if (report !== null) {
+    const { ok, warnings } = JSON.parse(report);
+    if (!ok || warnings.length) fail(`${dir}: Hermes validation reported problems.\n${report}`);
+  }
   run('claude', ['plugin', 'validate', dir, '--strict', '--profile', 'directory']);
 }
 run('claude', ['plugin', 'validate', '.', '--strict']);
@@ -100,4 +118,4 @@ if (failures.length) {
   console.error(`verify: ${failures.length} problem(s)\n\n${failures.join('\n\n')}`);
   process.exit(1);
 }
-console.log(`verify: ${plugins.length} plugin(s) pass Claude Code validation and install in Codex.`);
+console.log(`verify: ${plugins.length} plugin(s) pass Claude Code and Hermes validation and install in Codex.`);

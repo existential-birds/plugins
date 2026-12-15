@@ -1,6 +1,6 @@
 # Agent guidance
 
-This repository is the Existential Birds plugin marketplace for Claude Code and Codex. Before contribution work, read [CONTRIBUTING.md](CONTRIBUTING.md) for verification, PR descriptions and the changelog.
+This repository contains the Existential Birds plugins for Claude Code, Codex and Hermes. Before contribution work, read [CONTRIBUTING.md](CONTRIBUTING.md) for verification, PR descriptions and the changelog.
 
 ## Never bypass Git hooks
 
@@ -13,13 +13,16 @@ Run every commit and push with hooks enabled. Never use `--no-verify`, hook-disa
 .agents/plugins/marketplace.json    Codex marketplace (same plugins, same name)
 plugins/<plugin>/
   .claude-plugin/plugin.json        Claude Code manifest
-  .codex-plugin/plugin.json         Codex manifest (name, version, description match)
-  .mcp.json                         MCP servers, read by both agents
-  skills/<skill>/SKILL.md           skills, read by both agents
+  .codex-plugin/plugin.json         Codex manifest
+  plugin.json                       Agent Plugins v1 manifest for Hermes
+  .mcp.json                         MCP servers for Claude Code and Codex
+  mcp.json                          portable MCP servers for Hermes
+  README.md                         Hermes Marketplace page
+  skills/<skill>/SKILL.md           skills shared by all three agents
   assets/                           icon
 ```
 
-One plugin folder serves both agents. Shared content lives once; only the two manifests are agent-specific. Users install from the default branch, and a plugin's `version` pins them until it changes, so behavior ships when the [release](.agents/skills/release/SKILL.md) skill bumps it.
+Keep the three manifests in sync. The [release](.agents/skills/release/SKILL.md) skill bumps their versions. The [Hermes catalog](CONTRIBUTING.md#hermes-marketplace) pins a separate Git commit.
 
 ## Agent workflow
 

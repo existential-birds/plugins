@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release a new version of a plugin in existential-birds/plugins from the latest main - bump both manifests, date the changelog, tag and publish. Use when asked to release a plugin.
+description: Release a new version of a plugin in existential-birds/plugins from the latest main - bump all manifests, date the changelog, tag and publish. Use when asked to release a plugin.
 ---
 
 # Release a plugin
@@ -11,7 +11,7 @@ Claude Code and Codex install what is on the default branch. A plugin's `version
 
 1. **Start from latest main.** `git fetch origin main --tags`, then work in a fresh worktree at `origin/main` (`git worktree add --detach <tmp> origin/main`) so the caller's branch is untouched.
 2. **Choose the version.** Read `CHANGELOG.md` under `Unreleased` and the diff since the plugin's last tag (`<plugin>--vX.Y.Z`). Bump SemVer: minor for new skills or behavior during `0.y.z`, patch for fixes and wording. Nothing notable since the last tag is a blocker.
-3. **Prepare.** Set `version` in both `plugins/<plugin>/.claude-plugin/plugin.json` and `plugins/<plugin>/.codex-plugin/plugin.json`. Move the `Unreleased` entries for that plugin under `## [<plugin> X.Y.Z] - YYYY-MM-DD` and update the compare links. Run `make verify`.
+3. **Prepare.** Set `version` in `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `plugin.json` under `plugins/<plugin>/`. Move the `Unreleased` entries for that plugin under `## [<plugin> X.Y.Z] - YYYY-MM-DD` and update the compare links. Run `make verify`.
 4. **Publish.** Commit `Release <plugin> X.Y.Z` with hooks enabled, push to `main`, then tag it with `claude plugin tag plugins/<plugin> --push` (creates `<plugin>--vX.Y.Z` after checking the manifest and marketplace entry agree), then `gh release create <plugin>--vX.Y.Z --notes-file <the changelog section>`.
 5. **Confirm.** `claude plugin marketplace update existential-birds && claude plugin update daydream@existential-birds` and `codex plugin marketplace upgrade existential-birds` show the new version. Report the tag, release URL and the version both CLIs installed.
 

@@ -1,6 +1,6 @@
 # Existential Birds plugins
 
-Plugins for Claude Code and Codex from [Existential Birds](https://daydream.tools).
+Plugins for Claude Code, Codex and Hermes from [Existential Birds](https://daydream.tools).
 
 ## Daydream
 
@@ -25,11 +25,15 @@ codex plugin add daydream@existential-birds
 codex mcp login daydream
 ```
 
+### Install in Hermes
+
+Follow the [Hermes guide](plugins/daydream/README.md) to install from this repository, sign in and approve review requests.
+
 ### Use it
 
-Ask for it in plain words ("get a Daydream review of this PR and fix what's real"). In Claude Code you can also run a skill directly; in Codex, mention `@daydream`.
+Ask for it in plain words ("get a Daydream review of this PR and fix what's real"). Claude Code and Hermes also support slash commands. In Codex, mention `@daydream`.
 
-| Skill | Claude Code | What it does |
+| Skill | Claude Code and Hermes | What it does |
 | --- | --- | --- |
 | `review` | `/daydream:review [PR] [--loop]` | Requests a review of the pull request's pushed head, waits for it, verifies each finding and fixes the confirmed ones. With `--loop`, it pushes fixes and reviews again, up to three rounds. |
 | `setup` | `/daydream:setup [owner/repo]` | Walks you through sign-in, the Daydream GitHub App and credits, then checks that the repository is ready. |
@@ -40,7 +44,7 @@ Before your first review you need:
 2. The Daydream GitHub App on the account that owns the repository, connected in [Settings](https://daydream.tools/settings). In an organization, an owner has to install or approve it.
 3. Prepaid credits on the repository owner's account. Each review uses credits.
 
-The `setup` skill checks each of these for you.
+The `setup` skill checks access and repository settings. You can check your balance in [Billing & credits](https://daydream.tools/inference?tab=billing).
 
 ### How it reads a result
 

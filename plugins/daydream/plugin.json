@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "daydream",
+  "version": "0.1.1",
+  "description": "Request a Daydream Cloud review of your pull request, wait for the result, verify each finding against the code, and fix what's real.",
+  "author": { "name": "Existential Birds", "url": "https://daydream.tools" },
+  "homepage": "https://daydream.tools/docs/mcp",
+  "repository": "https://github.com/existential-birds/plugins",
+  "license": "Apache-2.0",
+  "keywords": ["code-review", "pull-requests", "github", "mcp"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": { "daydream": { "trust": "untrusted" } }
+    }
+  }
+}

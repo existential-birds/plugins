@@ -9,8 +9,13 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Added
 
+- Daydream for Hermes. Install from GitHub, sign in with OAuth, then use `/daydream:setup` and `/daydream:review`. Hermes asks for approval before a new review can spend credits.
 - Repository workflow shared with the other Existential Birds repositories: `AGENTS.md`, `CONTRIBUTING.md`, a PR template, issue templates, a pre-push hook running `make verify`, and the `pr`, `pr-feedback`, `receive-feedback`, `prepare-implement`, `refactor-audit` and `website-copy-tone` agent skills.
-- A `release` agent skill that bumps both manifests of a plugin, dates the changelog and tags `<plugin>--vX.Y.Z`.
+- A `release` agent skill that bumps the plugin manifests, dates the changelog and tags `<plugin>--vX.Y.Z`.
+
+### Fixed
+
+- Daydream review stops when a tool call is denied or the existing review can't be read. Only a successful lookup with no review can lead to a new paid request.
 
 ## [daydream 0.1.1] - 2026-12-15
 
