@@ -1,6 +1,6 @@
 {
   "name": "daydream",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Request a Daydream Cloud review of your pull request, wait for the result, verify each finding against the code, and fix what's real.",
   "author": { "name": "Existential Birds", "url": "https://daydream.tools" },
   "homepage": "https://daydream.tools/docs/mcp",

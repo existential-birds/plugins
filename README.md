@@ -15,7 +15,7 @@ claude plugin marketplace add existential-birds/plugins
 claude plugin install daydream@existential-birds
 ```
 
-Then run `/mcp`, choose the `daydream` server and choose **Authenticate**.
+Then run `/mcp`, choose **plugin:daydream:daydream** and choose **Authenticate**.
 
 ### Install in Codex
 

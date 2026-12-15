@@ -11,12 +11,14 @@ Walk the user through each step that is still missing, in order, and stop at the
 
 ## 1. Connect the MCP server
 
-The plugin adds a remote MCP server named `daydream` at `https://daydream.tools/mcp`. It signs in with OAuth in the browser:
+The plugin adds a remote MCP server named `daydream` at `https://daydream.tools/mcp`. Until the user signs in to it, its tools (`daydream_status`, `check_review_readiness` and the rest) don't exist in this session. You can't open the sign-in window yourself: only the user can start it.
 
-- **Claude Code**: run `/mcp`, choose the `daydream` server from the Daydream plugin, and choose **Authenticate**.
-- **Codex**: run `codex mcp login daydream`, or sign in when Codex offers it after installing the plugin.
+So first look for the `daydream_status` tool. If you don't have it, stop and tell the user, in one short message:
 
-The sign-in page is Daydream's. If the user hasn't signed in to Daydream Cloud before, the next step comes first.
+- **Claude Code**: "Run `/mcp`, choose **plugin:daydream:daydream** and choose **Authenticate**. A browser window opens to sign in to Daydream. Then run this again." From a terminal, `claude mcp login plugin:daydream:daydream` does the same.
+- **Codex**: "Run `codex mcp login daydream` in a terminal. A browser window opens to sign in to Daydream. Then start a new session and run this again."
+
+Don't search for other ways to connect, retry, or wait. If the user hasn't used Daydream Cloud before, the sign-in page lets them sign in with GitHub.
 
 ## 2. Check the account
 
