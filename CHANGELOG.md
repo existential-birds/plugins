@@ -7,6 +7,10 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `setup` explains API key sign-in for CI and sessions without a browser, and passes on the `credits_available` readiness check and each check's fix link (daydream-cloud [#819](https://github.com/existential-birds/daydream-cloud/issues/819), [#820](https://github.com/existential-birds/daydream-cloud/issues/820)).
+
 ## [daydream 0.2.0] - 2026-12-15
 
 ### Added

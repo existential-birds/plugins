@@ -21,6 +21,8 @@ Look for `daydream_status` among the client's available tools, including deferre
 
 Don't search for other ways to connect, retry, or wait. If the user hasn't used Daydream Cloud before, the sign-in page lets them sign in with GitHub.
 
+In CI or any session with no browser, the server takes an API key instead. The user creates one with the **Reviews** scope in Daydream's Inference console (**API keys**, then **Can use**) and passes it as the `Authorization: Bearer` header, for example `claude mcp add --transport http daydream https://daydream.tools/mcp --header "Authorization: Bearer $DAYDREAM_API_KEY"`. Never ask for the key in the chat. A key works only on repositories its account owns.
+
 ## 2. Check the account
 
 Call `daydream_status`. If the user declines a tool call, stop. Never change an approval setting or retry a denied call.
@@ -42,11 +44,13 @@ If it answers `installation-missing`, or `installation_connected` fails, the use
 
 Repository selection and App permissions are managed in GitHub, not by you.
 
-## 4. Turn reviews on and add credits
+## 4. Turn reviews on and check credits
+
+Each failed check carries a `fix` with the link to use. Pass it on as written.
 
 - `reviews_enabled` fails: an account owner turns reviews on for the repository in https://daydream.tools/settings.
 - `write_access` fails: requesting a review needs write access to the repository, as in the web app.
-- Each review uses prepaid credits from the repository owner's account. A review that can't be paid for ends as `skipped` with a billing reason. Credits are bought at https://daydream.tools/inference; for an organization, only an owner can buy them.
+- `credits_available` fails: each review uses $1.00 of prepaid credits from the repository owner's account. A new account starts with free credits; when they run out, an owner adds credits at the billing link in `fix`. For an organization, only an owner can buy them.
 
 ## 5. Confirm
 
