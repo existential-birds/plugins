@@ -54,7 +54,7 @@ See the [MCP server guide](https://daydream.tools/docs/mcp) for the tools and ou
 
 ## Privacy and support
 
-[Privacy policy](https://daydream.tools/privacy) · [Terms](https://daydream.tools/terms) · [Issues](https://github.com/existential-birds/plugins/issues)
+[Privacy policy](https://daydream.tools/privacy) · [Terms](https://daydream.tools/terms) · [Issues](https://github.com/existential-birds/plugins/issues) · [Changelog](CHANGELOG.md)
 
 ## License
 
