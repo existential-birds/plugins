@@ -12,11 +12,18 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Repository workflow shared with the other Existential Birds repositories: `AGENTS.md`, `CONTRIBUTING.md`, a PR template, issue templates, a pre-push hook running `make verify`, and the `pr`, `pr-feedback`, `receive-feedback`, `prepare-implement`, `refactor-audit` and `website-copy-tone` agent skills.
 - A `release` agent skill that bumps both manifests of a plugin, dates the changelog and tags `<plugin>--vX.Y.Z`.
 
+## [daydream 0.1.1] - 2026-12-15
+
+### Fixed
+
+- `setup` and `review` no longer stall before the first sign-in. When the `daydream` server isn't signed in, its tools don't exist, so `setup` now tells the person how to start sign-in in Claude Code (`/mcp` → **plugin:daydream:daydream** → **Authenticate**) or Codex (`codex mcp login daydream`) and stops.
+
 ## [daydream 0.1.0] - 2026-12-14
 
 ### Added
 
 - The `daydream` plugin for Claude Code and Codex. It bundles the Daydream Cloud MCP server (`https://daydream.tools/mcp`, OAuth sign-in), a `review` skill that requests a review of the pull request's pushed head, waits for the result, verifies each finding and fixes the confirmed ones, and a `setup` skill for sign-in, the GitHub App and credits ([daydream-cloud#193](https://github.com/existential-birds/daydream-cloud/issues/193)).
 
-[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.1.0...main
+[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.1.1...main
+[daydream 0.1.1]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.1
 [daydream 0.1.0]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.0
