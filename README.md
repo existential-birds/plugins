@@ -1,5 +1,11 @@
 # Existential Birds plugins
 
+<p align="center">
+  <a href="https://github.com/existential-birds/plugins/blob/main/plugins/daydream/.claude-plugin/plugin.json"><img alt="Daydream version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fexistential-birds%2Fplugins%2Fmain%2Fplugins%2Fdaydream%2F.claude-plugin%2Fplugin.json&amp;query=%24.version&amp;prefix=v&amp;label=Daydream&amp;color=FFD64D&amp;style=for-the-badge&amp;logo=github&amp;logoColor=FFD64D&amp;labelColor=16132B"></a>
+  <a href="https://daydream.tools/docs/mcp"><img alt="Daydream MCP documentation" src="https://img.shields.io/badge/Docs-daydream.tools-64D9FF?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=64D9FF&amp;labelColor=16132B"></a>
+  <a href="https://github.com/existential-birds/plugins/blob/main/LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/License-Apache_2.0-E39DFD?style=for-the-badge&amp;logo=apache&amp;logoColor=E39DFD&amp;labelColor=16132B"></a>
+</p>
+
 Plugins for Claude Code, Codex and Hermes from [Existential Birds](https://daydream.tools).
 
 ## Daydream
