@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest a skill, command or change to a plugin
+labels: [enhancement]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should an agent or person be able to do, and why?
+    validations:
+      required: true

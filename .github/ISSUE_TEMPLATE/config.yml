@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Daydream Cloud docs
+    url: https://daydream.tools/docs/mcp
+    about: How the Daydream MCP server, its tools and its outcomes work
+  - name: Billing and account help
+    url: mailto:support@existentialbirds.com
+    about: Billing, credits and refunds
