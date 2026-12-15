@@ -29,7 +29,7 @@ See .agents/skills/pr/SKILL.md for examples.
 <!-- Link the GitHub issue using its full URL. Use Closes only when this PR fully resolves it;
 otherwise use Related to. If there is no issue, give a brief reason.
 -->
-Issue: [Closes #123 / Related to #123 / No linked issue — brief reason]
+Issue: [Closes https://github.com/existential-birds/plugins/issues/123 / Related to https://github.com/existential-birds/plugins/issues/123 / No linked issue — brief reason]
 
 ## Added
 

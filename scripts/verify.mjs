@@ -33,11 +33,15 @@ const run = (command, args, env = process.env) => {
 // 1. Both marketplaces list the same plugins, and both manifests of a plugin agree.
 const claudeMarket = readJson('.claude-plugin/marketplace.json');
 const codexMarket = readJson('.agents/plugins/marketplace.json');
-const plugins = readdirSync(join(root, 'plugins'));
+const dirs = (path) => readdirSync(join(root, path), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+const plugins = dirs('plugins');
 const listed = (market, pathOf) => new Map((market?.plugins ?? []).map((entry) => [entry.name, pathOf(entry)]));
 const claudeListed = listed(claudeMarket, (entry) => entry.source);
 const codexListed = listed(codexMarket, (entry) => entry.source?.path);
 if (claudeMarket?.name !== codexMarket?.name) fail('The Claude Code and Codex marketplaces have different names.');
+for (const [agent, entries] of [['Claude Code', claudeListed], ['Codex', codexListed]]) {
+  for (const name of entries.keys()) if (!plugins.includes(name)) fail(`${agent} marketplace lists ${name}, which has no plugins/${name} folder.`);
+}
 
 for (const plugin of plugins) {
   const dir = `plugins/${plugin}`;
@@ -53,9 +57,13 @@ for (const plugin of plugins) {
   if (existsSync(join(root, dir, '.mcp.json'))) readJson(`${dir}/.mcp.json`);
 
   // 2. Each skill's frontmatter names its folder and has a description.
-  const skills = join(root, dir, 'skills');
-  for (const skill of existsSync(skills) ? readdirSync(skills) : []) {
-    const text = readFileSync(join(skills, skill, 'SKILL.md'), 'utf8');
+  for (const skill of existsSync(join(root, dir, 'skills')) ? dirs(`${dir}/skills`) : []) {
+    const file = join(root, dir, 'skills', skill, 'SKILL.md');
+    if (!existsSync(file)) {
+      fail(`${dir}/skills/${skill}: SKILL.md is missing.`);
+      continue;
+    }
+    const text = readFileSync(file, 'utf8');
     const front = /^---\n([\s\S]*?)\n---\n/.exec(text)?.[1] ?? '';
     if (!new RegExp(`^name: ${skill}$`, 'm').test(front)) fail(`${dir}/skills/${skill}: frontmatter name must be ${skill}.`);
     if (!/^description: \S/m.test(front)) fail(`${dir}/skills/${skill}: frontmatter needs a description.`);
@@ -73,7 +81,9 @@ try {
   if (run('codex', ['plugin', 'marketplace', 'add', root], env) !== null) {
     for (const plugin of plugins) {
       if (run('codex', ['plugin', 'add', `${plugin}@${codexMarket?.name}`], env) === null) continue;
-      const servers = Object.keys(readJson(`plugins/${plugin}/.mcp.json`)?.mcpServers ?? {});
+      const mcp = `plugins/${plugin}/.mcp.json`;
+      const servers = existsSync(join(root, mcp)) ? Object.keys(readJson(mcp)?.mcpServers ?? {}) : [];
+      if (!servers.length) continue;
       const list = run('codex', ['mcp', 'list'], env) ?? '';
       for (const server of servers) {
         if (!new RegExp(`^${server}\\s`, 'm').test(list)) fail(`Codex did not load MCP server ${server} from ${plugin}.`);

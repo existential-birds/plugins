@@ -32,7 +32,7 @@ Honor existing authorization without asking again: a prior request to fix valid 
 - Fix the verified cause with the repository's existing structure. Read surrounding implementation and callers. Do not blindly apply a suggested solution that fails to solve the reported defect.
 - Work within authorized scope. Explain adjacent changes needed for correctness; keep unrelated defects separate. Complexity warrants investigation, not silently abandoning authorized work. Report specific access, evidence, permission, or dependency blockers and continue independent authorized work.
 - Follow [AGENTS.md](../../../AGENTS.md) for the implementation standard, the plugin contract and hooks.
-- Meet [CONTRIBUTING.md#verification](../../../CONTRIBUTING.md#verification): `make verify` on the final tree, and an install check with both CLIs for changed manifests. Report local validation separately from a live sign-in or review against daydream.tools. Stage explicit paths only when committing is authorized.
+- Meet [CONTRIBUTING.md#verification](../../../CONTRIBUTING.md#verification): `make verify` on the final tree (Claude Code validation and a Codex install). Report local validation separately from a live sign-in or review against daydream.tools. Stage explicit paths only when committing is authorized.
 - Return source finding identity, changed paths/locations, what changed and why, commands/results, and remaining limitations. Distinguish a patch from a verified fix and local work from remote publication.
 
 ## Subagent fixes

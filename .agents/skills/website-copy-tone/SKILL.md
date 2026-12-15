@@ -3,7 +3,7 @@ name: website-copy-tone
 description: Write or review copy across daydream.tools: landing pages, documentation, UI empty states, transactional emails, and fictional brand humor. Use when drafting, editing, or auditing any user-facing Daydream text.
 ---
 
-Reference for Daydream's voice, altitude, dark humor, and anti-slop craft across every public and in-app surface. Pair with [DESIGN.md](../../../DESIGN.md) for visual rules.
+Reference for Daydream's voice, altitude, dark humor, and anti-slop craft across every public and in-app surface. Pair with daydream-cloud's [DESIGN.md](https://github.com/existential-birds/daydream-cloud/blob/main/DESIGN.md) for visual rules.
 
 ## Voice and anti-slop craft
 
@@ -32,7 +32,7 @@ Daydream shares one deadpan dark humor across brand touchpoints (fictional compa
 
 ## Layout craft
 
-Follow the [landing poster layout and background](../../../DESIGN.md#landing). Let the illustrations and the space between them separate the sections.
+Follow the [landing poster layout and background](https://github.com/existential-birds/daydream-cloud/blob/main/DESIGN.md#landing). Let the illustrations and the space between them separate the sections.
 
 ## Competitive and IP guardrails
 
@@ -47,4 +47,4 @@ Before finishing any copy change, confirm every edited passage meets all five ch
 2. Prose reads like a human builder: no LLM contrast templates, uniform micro-header grids, numbered eyebrows, excess divider lines, em-dash pivots, slogan fragments, or forced triads.
 3. Any humor is deadpan, understated, and clearly separated from factual claims.
 4. Zero competitor brand names and zero leaked internal blueprints.
-5. Visual layout and above-the-fold framing honor [DESIGN.md](../../../DESIGN.md).
+5. Visual layout and above-the-fold framing honor daydream-cloud's [DESIGN.md](https://github.com/existential-birds/daydream-cloud/blob/main/DESIGN.md).

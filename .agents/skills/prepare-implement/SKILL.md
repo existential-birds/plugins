@@ -74,8 +74,8 @@ Always include:
   to accommodate their changes without reverting them. Tailor proposed work
   lanes to the gathered context; leave integration and shared files to one owner.
 - The verification gate: `make verify` (also the pre-push hook) validates every
-  manifest and skill and installs each plugin with both the Claude Code and
-  Codex CLIs. Report that local validation separately from a live sign-in or
+  manifest and skill with `claude plugin validate` and installs each plugin
+  with the Codex CLI. Report that local validation separately from a live sign-in or
   review against daydream.tools. Use `$code-review` when installed, otherwise an
   independent standards/spec review; fix findings and repeat checks when
   subsequent changes warrant them.

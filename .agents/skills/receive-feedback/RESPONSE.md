@@ -23,7 +23,7 @@ Include concrete proposed changes and work chunks with their finding IDs and fil
 
 Omit unused categories. A one-item result can be a short evidenced sentence. Never omit unresolved items or present them as implemented/rejected just to fit a binary table.
 
-Report combined-tree validation once, with actual commands/results and unavailable or skipped checks. Include the final merge gate (`node scripts/pre-push.mjs --merge-gate`) and what it ran, the tested checkout/commit, and retained evidence paths. Report local fixture proof separately from live WorkOS/GitHub/Fly validation, including live checks not performed. Mention residual risks or blockers. Review worker diffs and evidence before claiming a fix. Do not imply tests, commits, pushes, replies, or thread resolution happened unless verified.
+Report combined-tree validation once, with actual commands/results and unavailable or skipped checks. Include `make verify` on the final tree and the tested commit. Report it separately from any run in a real agent against daydream.tools, including live checks not performed. Mention residual risks or blockers. Review worker diffs and evidence before claiming a fix. Do not imply tests, commits, pushes, replies, or thread resolution happened unless verified.
 
 After verified fixes, follow [Push and response handoff](SKILL.md#push-and-response-handoff). Include the publication target and pending commit scope with the push question. After a confirmed push, include the published SHA/link with the `pr-feedback` response question. Record declined or pending decisions and failed publication accurately.
 

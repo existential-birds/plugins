@@ -33,7 +33,7 @@ Keep changes focused. Read and follow [.github/pull_request_template.md](.github
 - `claude plugin validate --strict` passes for the marketplace and, with the plugin directory's submission checks, for each plugin;
 - Codex installs each plugin from the checkout and loads its MCP servers.
 
-A change to a skill's behavior also needs a run in a real agent against daydream.tools. Record what you ran and what you saw in the PR, separately from `make verify`.
+A change to the behavior of a `daydream` plugin skill also needs a run in a real agent against daydream.tools. Record what you ran and what you saw in the PR, separately from `make verify`.
 
 ## Changelog
 

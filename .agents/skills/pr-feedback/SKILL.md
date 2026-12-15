@@ -224,8 +224,8 @@ current remote head or ancestry**, including the correct fork repository, with
 `git merge-base --is-ancestor "$FIX_SHA" "$REMOTE_PR_HEAD"` plus inspection of the
 affected code. Cite the exact tested commit and its results; a local-only commit,
 a dirty worktree, or unrelated passing CI is insufficient. Fixes meet the
-[verification gate](../../../CONTRIBUTING.md#verification); report local fixture
-coverage separately from live WorkOS/GitHub/Fly validation. Cite a commit as
+[verification gate](../../../CONTRIBUTING.md#verification); report `make verify`
+separately from any live run against daydream.tools. Cite a commit as
 published only after its hook-enabled push succeeded.
 
 Reply concisely with concrete evidence and no performative agreement. Tag bot

@@ -9,7 +9,8 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Added
 
-- Repository workflow shared with the other Existential Birds repositories: `AGENTS.md`, `CONTRIBUTING.md`, a PR template, issue templates, a pre-push hook running `make verify`, and the `pr`, `pr-feedback`, `receive-feedback`, `prepare-implement`, `refactor-audit`, `website-copy-tone` and `release` agent skills.
+- Repository workflow shared with the other Existential Birds repositories: `AGENTS.md`, `CONTRIBUTING.md`, a PR template, issue templates, a pre-push hook running `make verify`, and the `pr`, `pr-feedback`, `receive-feedback`, `prepare-implement`, `refactor-audit` and `website-copy-tone` agent skills.
+- A `release` agent skill that bumps both manifests of a plugin, dates the changelog and tags `<plugin>--vX.Y.Z`.
 
 ## [daydream 0.1.0] - 2026-12-14
 
