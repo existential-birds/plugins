@@ -35,10 +35,14 @@ Ask for it in plain words ("get a Daydream review of this PR and fix what's real
 
 | Skill | Claude Code and Hermes | What it does |
 | --- | --- | --- |
-| `review` | `/daydream:review [PR] [--loop]` | Requests a review of the pull request's pushed head, waits for it, verifies each finding and fixes the confirmed ones. With `--loop`, it pushes fixes and reviews again, up to three rounds. |
+| `status` | `/daydream:status 123` | Reads the current review once. Use `--wait` to follow it or `--history` to see older rounds. |
+| `findings` | `/daydream:findings 123` | Reads findings without editing. Add `--fix <id> <id>` to verify and fix only those findings. |
+| `review` | `/daydream:review 123` | Reuses a matching review or requests one with your approval. Ask for fixes explicitly. |
 | `setup` | `/daydream:setup [owner/repo]` | Walks you through sign-in, the Daydream GitHub App and credits, then checks that the repository is ready. |
 
-Before your first review you need:
+Omit the PR to use the current branch, or pass its URL. The [command guide](plugins/daydream/README.md#review-a-pull-request) covers requesting without waiting, reporting without edits, resuming by ID and asking for another round.
+
+Before your first review, check that you have all three prerequisites.
 
 1. A Daydream Cloud account. Sign in once at [daydream.tools](https://daydream.tools/auth/sign-in) with GitHub.
 2. The Daydream GitHub App on the account that owns the repository, connected in [Settings](https://daydream.tools/settings). In an organization, an owner has to install or approve it.
@@ -48,7 +52,7 @@ The `setup` skill checks access and repository settings. You can check your bala
 
 ### How it reads a result
 
-The plugin follows the same rules as the Daydream check on GitHub:
+The plugin checks both the head and base commits on GitHub. A result for a different pair is historical. Stopping a wait leaves the Cloud job running.
 
 - A review is clean only when Daydream says `clean: true`. A queued, in-progress, skipped, cancelled, incomplete or failed review is never clean, and neither is no answer.
 - Findings are claims about the code. The agent checks each one against the reviewed commit before it changes anything, and it reports the findings it rejected with the reason.

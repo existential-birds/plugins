@@ -2,7 +2,7 @@
 name: setup
 description: Set up Daydream Cloud reviews for a repository - connect the Daydream MCP server, sign in, install the Daydream GitHub App and check readiness. Use on first use of the Daydream plugin, or when a Daydream tool says to sign in, that the account isn't admitted, or that the GitHub App isn't installed.
 argument-hint: "[owner/repo]"
-allowed-tools: Bash(git remote get-url:*), mcp__plugin_daydream_daydream__daydream_status, mcp__plugin_daydream_daydream__check_review_readiness
+allowed-tools: Bash(git remote get-url:*), mcp__plugin_daydream_daydream__daydream_status, mcp__plugin_daydream_daydream__check_review_readiness, mcp__plugin_daydream_daydream__list_repositories
 ---
 
 # Set up Daydream Cloud
@@ -33,7 +33,7 @@ Call `daydream_status`. If the user declines a tool call, stop. Never change an 
 
 ## 3. Install the GitHub App
 
-Find the repository as `owner/name` (from the argument or `git remote get-url origin`) and call `check_review_readiness` with it.
+Use the repository from the argument or `git remote get-url origin`. Without a checkout, call `list_repositories` and follow `next_page`. Ask if the choice is unclear. Call `check_review_readiness` with `owner/name`.
 
 If it answers `installation-missing`, or `installation_connected` fails, the user installs the Daydream GitHub App on the account that owns the repository and connects it in https://daydream.tools/settings. GitHub decides who may install it:
 

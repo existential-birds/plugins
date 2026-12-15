@@ -18,8 +18,8 @@ category: tools
 requires_hermes: ">=1.0.4"
 docs_url: ${plugin.homepage}
 description: >-
-  Review a GitHub pull request with Daydream Cloud, verify the findings against the
-  pushed commit and fix confirmed problems. Cloud is invite-only. New reviews use
+  Check a GitHub PR, resume a Daydream Cloud review or verify and fix selected
+  findings on the reviewed revision. Cloud is invite-only. New reviews use
   the repository owner's prepaid credits and can publish findings on GitHub.
   Hermes stores the OAuth grant and asks for approval per tool by default.
   The hosted MCP server at daydream.tools/mcp receives repository and PR details
