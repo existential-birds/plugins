@@ -1,7 +1,7 @@
 {
   "name": "daydream",
   "displayName": "Daydream",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Check a pull request, request or resume a Daydream Cloud review, and verify and fix selected findings.",
   "author": {
     "name": "Existential Birds",

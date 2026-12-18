@@ -7,6 +7,8 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [daydream 0.2.1] - 2026-12-17
+
 ### Added
 
 - `setup` explains API key sign-in for CI and sessions without a browser, and passes on the `credits_available` readiness check and each check's fix link (daydream-cloud [#819](https://github.com/existential-birds/daydream-cloud/issues/819), [#820](https://github.com/existential-birds/daydream-cloud/issues/820)).
@@ -42,7 +44,8 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 - The `daydream` plugin for Claude Code and Codex. It bundles the Daydream Cloud MCP server (`https://daydream.tools/mcp`, OAuth sign-in), a `review` skill that requests a review of the pull request's pushed head, waits for the result, verifies each finding and fixes the confirmed ones, and a `setup` skill for sign-in, the GitHub App and credits ([daydream-cloud#193](https://github.com/existential-birds/daydream-cloud/issues/193)).
 
-[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.2.0...main
+[Unreleased]: https://github.com/existential-birds/plugins/compare/daydream--v0.2.1...main
+[daydream 0.2.1]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.2.1
 [daydream 0.2.0]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.2.0
 [daydream 0.1.1]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.1
 [daydream 0.1.0]: https://github.com/existential-birds/plugins/releases/tag/daydream--v0.1.0
