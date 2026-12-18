@@ -15,9 +15,11 @@ The plugin adds a remote MCP server named `daydream` at `https://daydream.tools/
 
 Look for `daydream_status` among the client's available tools, including deferred tools. In Hermes, the names start with `mcp__daydream__`. If the tool is missing, stop and give just the sign-in instruction for the user's client.
 
-- **Claude Code**: "Run `/mcp`, choose **plugin:daydream:daydream** and choose **Authenticate**. A browser window opens to sign in to Daydream. Then run this again." From a terminal, `claude mcp login plugin:daydream:daydream` does the same.
-- **Codex**: "Run `codex mcp login daydream` in a terminal. A browser window opens to sign in to Daydream. Then start a new session and run this again."
-- **Hermes** — "Run `hermes mcp login daydream` in a terminal with the plugin enabled in the same profile. Finish signing in through your browser, then start a new Hermes session and run `/daydream:setup` again."
+- **Claude Code**: "Run `/mcp`, choose **plugin:daydream:daydream** and choose **Authenticate**. A browser window opens to sign in to Daydream. Then run this again." From a terminal, `claude mcp login plugin:daydream:daydream` does the same (add `--no-browser` over SSH).
+- **Codex**: "Run `codex mcp login daydream` in a terminal (add `--no-browser` over SSH). A browser window opens to sign in to Daydream. Then start a new session and run this again."
+- **Hermes**: "Run `hermes mcp login daydream` in a terminal with the plugin enabled in the same profile. Finish signing in through your browser, then start a new Hermes session and run `/daydream:setup` again."
+- **Antigravity**: "Open `/plugin`, expand **daydream** under **Installed**, and choose **Sign in** (or open `/mcp`, select **daydream**, and choose **Authenticate**). Finish signing in through your browser, then run this again."
+- **Other MCP clients**: "Sign in to the `daydream` MCP server (`https://daydream.tools/mcp`) in your client (for example `opencode mcp auth daydream` or `pi mcp login daydream`), start a new session if needed, and run this again."
 
 Don't search for other ways to connect, retry, or wait. If the user hasn't used Daydream Cloud before, the sign-in page lets them sign in with GitHub.
 

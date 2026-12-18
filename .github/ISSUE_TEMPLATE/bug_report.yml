@@ -6,21 +6,21 @@ body:
     id: plugin
     attributes:
       label: Plugin and version
-      placeholder: daydream 0.1.0
+      placeholder: daydream 0.2.0
     validations:
       required: true
   - type: dropdown
     id: agent
     attributes:
       label: Agent
-      options: [Claude Code, Codex, Other]
+      options: [Claude Code, Codex, Hermes, Antigravity, Other]
     validations:
       required: true
   - type: input
     id: agent-version
     attributes:
       label: Agent version
-      placeholder: Output of `claude --version` or `codex --version`
+      placeholder: Output of `claude --version`, `codex --version`, `hermes --version`, or `agy --version`
     validations:
       required: true
   - type: textarea
