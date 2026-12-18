@@ -6,7 +6,7 @@
   <a href="https://github.com/existential-birds/plugins/blob/main/LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/License-Apache_2.0-E39DFD?style=for-the-badge&amp;logo=apache&amp;logoColor=E39DFD&amp;labelColor=16132B"></a>
 </p>
 
-Plugins for Claude Code, Codex and Hermes from [Existential Birds](https://daydream.tools).
+Plugins for Claude Code, Codex, Hermes and other Agent Plugins clients from [Existential Birds](https://daydream.tools).
 
 ## Daydream
 
@@ -19,9 +19,10 @@ Daydream Cloud is invite-only. Without an invitation, [join the waitlist](https:
 ```sh
 claude plugin marketplace add existential-birds/plugins
 claude plugin install daydream@existential-birds
+claude mcp login plugin:daydream:daydream
 ```
 
-Then run `/mcp`, choose **plugin:daydream:daydream** and choose **Authenticate**.
+Or run `/mcp` inside Claude Code, choose **plugin:daydream:daydream** and choose **Authenticate**. Over SSH or without a local browser, pass `--no-browser` to `claude mcp login`.
 
 ### Install in Codex
 
@@ -31,13 +32,40 @@ codex plugin add daydream@existential-birds
 codex mcp login daydream
 ```
 
+Over SSH or without a local browser, pass `--no-browser` to `codex mcp login`.
+
 ### Install in Hermes
 
 Follow the [Hermes guide](plugins/daydream/README.md) to install from this repository, sign in and approve review requests.
 
+### Install in other coding agents
+
+Antigravity (`agy` 1.5.9+ or Antigravity App 2.29.0+) loads the plugin's Agent Plugins 1.0.0 manifest (`plugin.json`, `mcp.json`, and `skills/`):
+
+```sh
+agy plugin install https://github.com/existential-birds/plugins/tree/main/plugins/daydream
+```
+
+Open `/plugin`, expand **daydream** under **Installed**, and choose **Sign in** (or use `/mcp` → **Authenticate**). Antigravity loads `mcp.json` when Agent Plugins support is enabled.
+
+OpenCode, Pi and other MCP clients can connect directly to `https://daydream.tools/mcp` and sign in through OAuth discovery:
+
+```sh
+# OpenCode
+opencode mcp add --global --url https://daydream.tools/mcp daydream
+opencode reload
+opencode mcp auth daydream
+
+# Pi
+pi mcp add daydream --url https://daydream.tools/mcp
+pi mcp login daydream
+```
+
+See the [MCP server guide](https://daydream.tools/docs/mcp) for generic clients.
+
 ### Use it
 
-Ask for it in plain words ("get a Daydream review of this PR and fix what's real"). Claude Code and Hermes also support slash commands. In Codex, mention `@daydream`.
+Ask for it in plain words ("get a Daydream review of this PR and fix what's real"). Claude Code and Hermes also support `/daydream:*` slash commands. Antigravity exposes the bare skill names (`status`, `findings`, `review`, `setup`), and in Codex you can mention `@daydream`.
 
 | Skill | Claude Code and Hermes | What it does |
 | --- | --- | --- |

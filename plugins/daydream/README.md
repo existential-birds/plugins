@@ -15,7 +15,9 @@ hermes mcp login daydream
 
 Sign in with GitHub in your browser. Start a new Hermes session in your checkout and run `/daydream:setup`. You can also name a repository, as in `/daydream:setup acme/api`.
 
-Setup checks your GitHub sign-in and repository access. An owner may need to install the GitHub App, connect it in [Settings](https://daydream.tools/settings) and [add credits](https://daydream.tools/inference?tab=billing). If you already configured an MCP server named `daydream`, Hermes uses that connection in preference to the plugin's.
+Setup checks your GitHub sign-in and repository access. An owner may need to install the GitHub App, connect it in [Settings](https://daydream.tools/settings) and [add credits](https://daydream.tools/inference?tab=billing).
+
+Portable plugin servers do not appear in `hermes mcp list`, `hermes mcp get daydream` or `hermes mcp test daydream`, and `hermes plugins doctor daydream` reports zero Python tool or hook registrations. Verify the install with `hermes plugins list`, then run `hermes mcp login daydream` and `/daydream:setup` in a new session. Don't register a separate `daydream` entry with `hermes mcp add`: a `config.yaml` entry takes precedence over the plugin's connection and drops its per-tool approval setting (`trust: untrusted`).
 
 ## Review a pull request
 

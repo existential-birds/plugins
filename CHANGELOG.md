@@ -10,6 +10,8 @@ Plugin versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 ### Added
 
 - `setup` explains API key sign-in for CI and sessions without a browser, and passes on the `credits_available` readiness check and each check's fix link (daydream-cloud [#819](https://github.com/existential-birds/daydream-cloud/issues/819), [#820](https://github.com/existential-birds/daydream-cloud/issues/820)).
+- `setup` includes sign-in instructions for Antigravity and other MCP clients (such as OpenCode and Pi), and notes `--no-browser` for Claude Code and Codex over SSH ([#12](https://github.com/existential-birds/plugins/issues/12)).
+- `README.md` documents `claude mcp login plugin:daydream:daydream`, `--no-browser` for SSH sign-in, and install instructions for Antigravity, OpenCode and Pi; `plugins/daydream/README.md` explains why Hermes portable plugin servers do not appear in `hermes mcp list`/`get`/`test` and warns against shadowing them with `hermes mcp add` ([#12](https://github.com/existential-birds/plugins/issues/12)).
 
 ## [daydream 0.2.0] - 2026-12-15
 
